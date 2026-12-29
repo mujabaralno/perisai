@@ -1,132 +1,88 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useActionState } from "react";
 import { Button } from "@/components/shared/Button";
 import { CheckboxField } from "@/components/shared/CheckboxField";
 import { TextField } from "@/components/shared/TextField";
 import { TextLink } from "@/components/shared/TextLink";
-import { createClient } from "@/lib/supabase/client";
-
+import { signUpAction } from "@/actions/auth.action";
+import Link from "next/link";
 
 export function RegisterForm() {
-  const router = useRouter();
-  const [nama, setNama] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
-  const [agreed, setAgreed] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setSuccess(false);
-
-    if (password.length < 8) {
-      setError("Kata sandi minimal 8 karakter.");
-      return;
-    }
-    if (password !== confirm) {
-      setError("Kata sandi dan ulangi kata sandi tidak cocok.");
-      return;
-    }
-    if (!agreed) {
-      setError("Kamu harus menyetujui kebijakan privasi.");
-      return;
-    }
-
-    setLoading(true);
-    const supabase = createClient();
-    const { data, error: authError } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { full_name: nama },
-      },
-    });
-    setLoading(false);
-
-    if (authError) {
-      setError(authError.message);
-      return;
-    }
-
-    if (data.session) {
-      router.push("/");
-      router.refresh();
-      return;
-    }
-
-    setSuccess(true);
-  }
+  const [state, action, pending] = useActionState(signUpAction, undefined);
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4.5">
+    <form action={action} className="flex flex-col gap-4.5">
       <TextField
-        id="nama"
+        id="full_name"
+        name="full_name"
         label="Nama Lengkap"
         type="text"
         placeholder="Boleh nama samaran"
-        autoComplete="nama lengkap"
-        value={nama}
-        onChange={setNama}
+        autoComplete="name"
+        defaultValue={state?.values?.full_name}
+        required
+      />
+
+      <TextField
+        id="nim"
+        name="nim"
+        label="NIM"
+        placeholder="24073122003"
+        type="text"
+        inputMode="numeric"
+        defaultValue={state?.values?.nim}
         required
       />
 
       <TextField
         id="email"
+        name="email"
         label="Email kampus"
         type="email"
         placeholder="nama@kampus.ac.id"
         autoComplete="email"
-        value={email}
-        onChange={setEmail}
+        defaultValue={state?.values?.email}
         required
       />
 
       <TextField
         id="password"
+        name="password"
         label="Kata sandi"
         type="password"
         placeholder="Minimal 8 karakter"
         autoComplete="new-password"
-        value={password}
-        onChange={setPassword}
-        required
         minLength={8}
+        required
       />
 
       <TextField
         id="confirm"
+        name="confirm"
         label="Ulangi kata sandi"
         type="password"
         placeholder="Ketik ulang kata sandi"
         autoComplete="new-password"
-        value={confirm}
-        onChange={setConfirm}
         required
       />
 
-      <CheckboxField id="agree" checked={agreed} onChange={setAgreed}>
-        Saya setuju dengan kebijakan privasi
+      <CheckboxField id="agree" name="agree" required>
+        <Link href="/privasi" className="underline">
+          Saya setuju dengan kebijakan privasi
+        </Link>
       </CheckboxField>
 
-      <Button type="submit" size="xl" disabled={loading}>
-        {loading ? "Memproses..." : "Buat akun"}
+      <Button type="submit" size="xl" disabled={pending}>
+        {pending ? "Memproses..." : "Buat akun"}
       </Button>
 
-      {error && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
-          {error}
-        </p>
-      )}
-
-      {success && (
-        <p role="status" className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          Akun berhasil dibuat. Cek email kamu untuk verifikasi, lalu masuk.
+      {state?.error && (
+        <p
+          role="alert"
+          className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
+          {state.error}
         </p>
       )}
 

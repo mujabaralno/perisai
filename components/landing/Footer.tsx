@@ -105,9 +105,9 @@ export function Footer() {
         <span>© 2026 Perisai, Satgas PPKPT [NAMA KAMPUS]</span>
         <span>Kontak Satgas: [NOMOR SATGAS]. Darurat: 112</span>
         <span className="flex gap-6">
-          <a href="#" className="hover:opacity-80">
+          <Link href="/privasi" className="hover:opacity-80">
             Kebijakan privasi
-          </a>
+          </Link>
           <a href="#" className="hover:opacity-80">
             Syarat layanan
           </a>

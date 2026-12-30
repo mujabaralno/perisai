@@ -1,0 +1,1 @@
+alter table report_status_history alter column changed_by drop not null;

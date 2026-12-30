@@ -1,0 +1,2 @@
+create policy responses_select_satgas on report_responses for select to authenticated using (fn_is_satgas() and fn_is_assigned(report_id));
+create policy responses_insert_satgas on report_responses for insert to authenticated with check (fn_is_satgas() and fn_is_assigned(report_id) and author_id = auth.uid());

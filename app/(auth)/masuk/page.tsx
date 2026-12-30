@@ -17,8 +17,8 @@ export default function MasukPage() {
         note="Keluar dari akun kalau memakai komputer bersama."
       />
 
-      <main className="flex flex-1 basis-[420px] flex-col items-center justify-center px-6 py-10">
-        <div className="flex w-full max-w-[400px] flex-col gap-[18px]">
+      <main className="flex flex-1 basis-105 flex-col items-center justify-center px-6 py-10">
+        <div className="flex w-full max-w-100 flex-col gap-4.5">
           <Link href="/" className="flex items-center gap-2.5 text-2xl font-semibold">
             <Logo />
             Perisai

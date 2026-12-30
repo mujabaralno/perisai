@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/shared/Button";
 import { Logo } from "@/components/shared/Logo";
 
@@ -14,9 +14,10 @@ const navLinks = [
 type NavbarProps = {
   links?: { href: string; label: string }[];
   active?: string;
+  right?: ReactNode;
 };
 
-export function Navbar({ links = navLinks, active }: NavbarProps = {}) {
+export function Navbar({ links = navLinks, active, right }: NavbarProps = {}) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -63,17 +64,19 @@ export function Navbar({ links = navLinks, active }: NavbarProps = {}) {
           })}
         </div>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/masuk"
-            className="inline-flex min-h-12 items-center px-6 font-medium hover:opacity-80"
-          >
-            Masuk
-          </Link>
-          <Button href="/cek-status" variant="secondary">
-            Cek status
-          </Button>
-        </div>
+        {right ?? (
+          <div className="flex items-center gap-3">
+            <Link
+              href="/masuk"
+              className="inline-flex min-h-12 items-center px-6 font-medium hover:opacity-80"
+            >
+              Masuk
+            </Link>
+            <Button href="/cek-status" variant="secondary">
+              Cek status
+            </Button>
+          </div>
+        )}
       </div>
     </nav>
   );

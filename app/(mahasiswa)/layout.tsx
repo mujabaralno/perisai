@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/landing/Navbar";
 import { LogoutButton } from "@/components/mahasiswa/LogoutButton";
-import { QuickExitButton } from "@/components/mahasiswa/QuickExitButton";
 import { AppFooter } from "@/components/shared/AppFooter";
 
 const mahasiswaLinks = [

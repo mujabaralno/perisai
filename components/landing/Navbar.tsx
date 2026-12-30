@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/shared/Button";
 import { Logo } from "@/components/shared/Logo";
@@ -19,6 +20,7 @@ type NavbarProps = {
 
 export function Navbar({ links = navLinks, active, right }: NavbarProps = {}) {
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -46,7 +48,9 @@ export function Navbar({ links = navLinks, active, right }: NavbarProps = {}) {
 
         <div className="flex flex-wrap gap-8">
           {links.map((link) => {
-            const isActive = active === link.label;
+            const isActive = active
+              ? active === link.label
+              : link.href.startsWith("/") && pathname === link.href;
             return (
               <a
                 key={link.href}

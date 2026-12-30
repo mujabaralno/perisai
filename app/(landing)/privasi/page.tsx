@@ -26,7 +26,7 @@ export default function PrivasiPage() {
       <main>
         <PrivacyHero />
 
-        <div className="mx-auto max-w-[1100px] px-6 pt-14">
+        <div className="mx-auto max-w-275 px-6 pt-14">
           <PrivacySummaryGrid />
           <div className="mt-10">
             <PrivacyContent />

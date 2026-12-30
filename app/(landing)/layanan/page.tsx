@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { CtaSection } from "@/components/landing/CtaSection";
 import { Footer } from "@/components/landing/Footer";
-import { Navbar } from "@/components/landing/Navbar";
 import { FaqSection } from "@/components/layanan/FaqSection";
 import { FlowSection } from "@/components/layanan/FlowSection";
 import { LayananHero } from "@/components/layanan/LayananHero";
@@ -19,7 +18,6 @@ export default function LayananPage() {
   return (
     <div className="overflow-x-clip bg-[#fafafa]">
       <SmoothScroll />
-      <Navbar  active="Layanan" />
       <main>
         <LayananHero />
         <ServicesSection />

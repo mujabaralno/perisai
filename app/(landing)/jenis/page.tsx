@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { CtaSection } from "@/components/landing/CtaSection";
 import { Footer } from "@/components/landing/Footer";
-import { Navbar } from "@/components/landing/Navbar";
 import { JenisHero } from "@/components/jenis/JenisHero";
 import { JenisListSection } from "@/components/jenis/JenisListSection";
 import { SmoothScroll } from "@/components/shared/SmoothScroll";
@@ -17,7 +16,6 @@ export default function JenisPage() {
   return (
     <div className="overflow-x-clip bg-[#fafafa]">
       <SmoothScroll />
-      <Navbar  active="Jenis aduan" />
       <main>
         <JenisHero />
         <JenisListSection />

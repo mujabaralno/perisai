@@ -2,8 +2,11 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { createUserSchema } from "@/lib/validation/auth-validation";
-import { AuthState } from "@/types";
+import {
+  createUserSchema,
+  loginUserSchema,
+} from "@/lib/validation/auth-validation";
+import { AuthState, SignInState } from "@/types";
 import { redirect } from "next/navigation";
 
 export async function signUpAction(
@@ -89,5 +92,47 @@ export async function signUpAction(
   });
 
   if (signInError) redirect("/masuk");
-  redirect("/laporan");
+  redirect("/dashboard");
+}
+
+export async function signInAction(
+  _prevState: SignInState | undefined,
+  formData: FormData,
+): Promise<SignInState> {
+  const parsed = loginUserSchema.safeParse({
+    email: formData.get("email"),
+    password: formData.get("password"),
+  });
+
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
+    return {
+      error: issue?.message ?? "Data tidak valid",
+    };
+  }
+
+  const { email, password } = parsed.data;
+
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: email,
+    password: password,
+  });
+
+  if (error) {
+    return { error: "Email atau kata sandi salah." };
+  }
+
+  const { data: profil } = await supabase
+    .from("profiles")
+    .select("role, status_verifikasi")
+    .eq("id", data.user.id)
+    .single();
+
+  if (profil?.role === "pengelola") {
+    redirect("/pengelola");
+  }
+
+  redirect("/dashboard");
 }

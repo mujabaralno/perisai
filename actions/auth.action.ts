@@ -134,5 +134,9 @@ export async function signInAction(
     redirect("/pengelola");
   }
 
+  if (profil?.role === "satgas") {
+    redirect("/satgas");
+  }
+
   redirect("/dashboard");
 }

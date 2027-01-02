@@ -34,6 +34,8 @@ type ButtonAsButton = CommonProps & {
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
   onClick?: () => void;
+  name?: string;
+  value?: string;
 };
 
 export function Button(props: ButtonAsLink | ButtonAsButton) {
@@ -48,9 +50,16 @@ export function Button(props: ButtonAsLink | ButtonAsButton) {
     );
   }
 
-  const { type = "button", disabled, onClick } = props;
+  const { type = "button", disabled, onClick, name, value } = props;
   return (
-    <button type={type} disabled={disabled} onClick={onClick} className={classes}>
+    <button
+      type={type}
+      disabled={disabled}
+      onClick={onClick}
+      name={name}
+      value={value}
+      className={classes}
+    >
       {children}
     </button>
   );

@@ -5,7 +5,12 @@ import { useState } from "react";
 import { Button } from "@/components/shared/Button";
 import { createClient } from "@/lib/supabase/client";
 
-export function LogoutButton() {
+type LogoutButtonProps = {
+  label?: string;
+  className?: string;
+};
+
+export function LogoutButton({ label = "Keluar akun", className = "" }: LogoutButtonProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
@@ -19,8 +24,14 @@ export function LogoutButton() {
   }
 
   return (
-    <Button type="button" variant="secondary" disabled={loading} onClick={handleLogout}>
-      {loading ? "Keluar..." : "Keluar akun"}
+    <Button
+      type="button"
+      variant="secondary"
+      disabled={loading}
+      onClick={handleLogout}
+      className={className}
+    >
+      {loading ? "Keluar..." : label}
     </Button>
   );
 }

@@ -121,3 +121,72 @@ export type Responses = {
   isi_respons: string;
   created_at: string;
 };
+
+export type StatusLaporan = "baru" | "ditinjau" | "diproses" | "selesai";
+export type Prioritas = "tinggi" | "sedang" | "rendah";
+
+export type StatistikLaporan = {
+  total: number;
+  baru: number;
+  ditinjau: number;
+  diproses: number;
+  selesai: number;
+  menunggu: number;
+  prioritasTinggi: number;
+  prioritasSedang: number;
+  prioritasRendah: number;
+};
+
+export type StatistikResult =
+  | { ok: true; data: StatistikLaporan }
+  | { ok: false; error: string };
+
+export type LaporanTerbaru = {
+  kode_laporan: string;
+  status: StatusLaporan;
+  prioritas: Prioritas | null;
+  created_at: string;
+  kategori: { nama: string } | null;
+  petugas: { full_name: string | null } | null;
+};
+
+export type LaporanTerbaruResult =
+  | { ok: true; data: LaporanTerbaru[] }
+  | { ok: false; error: string };
+
+export type AntreanAkun = {
+  id: string;
+  full_name: string | null;
+  nim: string | null;
+  created_at: string;
+};
+
+export type AntreanAkunResult =
+  | { ok: true; data: AntreanAkun[] }
+  | { ok: false; error: string };
+
+export type KategoriItem = {
+  id: number;
+  nama: string;
+};
+
+export type KategoriData = {
+  daftar: KategoriItem[];
+  laporan: { kategori_id: number }[];
+};
+
+export type AmbilKategoriResult =
+  | { ok: true; data: KategoriData }
+  | { ok: false; error: string };
+
+export type OverviewAdminData = {
+  statistik: StatistikLaporan;
+  laporanTerbaru: LaporanTerbaru[];
+  antrean: AntreanAkun[];
+  kategori: KategoriData;
+};
+
+export type OverviewAdminDataResult = 
+  | { ok: true; data: OverviewAdminData }
+  | { ok: false; error: string };
+

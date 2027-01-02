@@ -5,44 +5,14 @@ import { Card } from "@/components/shared/Card";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { createClient } from "@/lib/supabase/server";
 import type { PrioritasLaporan, StatusLaporan } from "@/types";
+import { ambilSatu, formatTanggal, namaPendek, teksMenunggu } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Perisai — ringkasan pengelola",
   description: "Ringkasan laporan dan verifikasi akun mahasiswa PPKPT.",
 };
 
-const formatTanggal = new Intl.DateTimeFormat("id-ID", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
 
-const shortKategori: Record<string, string> = {
-  "Kekerasan Fisik": "Fisik",
-  "Kekerasan Psikis": "Psikis",
-  "Kekerasan Seksual": "Seksual",
-  "Diskriminasi dan Intoleransi": "Diskriminasi",
-  "Kebijakan yang Mengandung Kekerasan": "Kebijakan",
-};
-
-function namaPendek(nama: string) {
-  return shortKategori[nama] ?? nama;
-}
-
-function ambilSatu<T>(embed: T | T[] | null): T | null {
-  if (Array.isArray(embed)) return embed[0] ?? null;
-  return embed;
-}
-
-function teksMenunggu(createdAt: string) {
-  const umurHari = Math.max(
-    0,
-    Math.floor((Date.now() - new Date(createdAt).getTime()) / 86_400_000),
-  );
-  if (umurHari === 0) return "hari ini";
-  return `menunggu ${umurHari} hari`;
-}
 
 const cellClass = "border-b border-[#eee] px-2.5 py-3.5 text-left";
 const headClass = "border-b border-[#eee] px-2.5 py-3.5 text-left text-[13px] font-medium text-[#666]";
@@ -208,12 +178,12 @@ export default async function PengelolaDashboardPage() {
         <Button href="/pengelola/laporan">Lihat semua laporan</Button>
       </div>
 
-      <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(200px,1fr))]">
+      <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
         {stats.map((stat) => (
           <Card
             key={stat.label}
             padding="none"
-            className="p-[22px]"
+            className="p-5.5"
             style={{ borderTop: `6px solid ${stat.warna}` }}
           >
             <p className="text-sm leading-[1.6] text-[#555]">{stat.label}</p>
@@ -256,7 +226,7 @@ export default async function PengelolaDashboardPage() {
               key={row.label}
               className="flex items-center justify-between border-t border-[#eee] pt-3"
             >
-              <StatusBadge tone={row.tone} className="px-3 py-[5px] text-[13px]">
+              <StatusBadge tone={row.tone} className="px-3 py-1.25 text-[13px]">
                 {row.label}
               </StatusBadge>
               <strong className="text-[22px]">{row.count}</strong>
@@ -272,7 +242,7 @@ export default async function PengelolaDashboardPage() {
           <p className="text-[#555]">Belum ada laporan masuk.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] border-collapse text-[15px]">
+            <table className="w-full min-w-140 border-collapse text-[15px]">
               <thead>
                 <tr>
                   <th className={headClass}>Kode</th>
@@ -293,7 +263,7 @@ export default async function PengelolaDashboardPage() {
                     <td className={cellClass}>
                       <StatusBadge
                         tone={row.statusTone}
-                        className="whitespace-nowrap px-3 py-[5px] text-[13px]"
+                        className="whitespace-nowrap px-3 py-1.25 text-[13px]"
                       >
                         {row.statusLabel}
                       </StatusBadge>

@@ -101,9 +101,9 @@ export function PengelolaSidebar(props: PengelolaSidebarProps) {
           <span>Perisai</span>
         </Link>
 
-        <span className="px-2 pb-2 text-[13px] font-semibold text-[#4a2aae]">
+        <p className="px-2 pb-4 space-y-6 text-[13px] font-semibold text-[#4a2aae]">
           Pengelola (admin)
-        </span>
+        </p>
 
         <MenuLinks menu={menu} />
       </div>

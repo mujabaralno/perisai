@@ -117,7 +117,7 @@ export function VerifikasiAkunManager({
 
   return (
     <>
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid relative items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section className="flex min-w-0 flex-col gap-3.5 rounded-[18px] bg-white p-6 shadow-[0_12px_30px_rgba(20,40,80,0.09)]">
           <h2 className="m-0 text-[19px] font-semibold">
             Antrean, terlama di atas
@@ -167,7 +167,7 @@ export function VerifikasiAkunManager({
           )}
         </section>
 
-        <section className="flex min-w-0 flex-col gap-3.5 rounded-[18px] bg-white p-6 shadow-[0_12px_30px_rgba(20,40,80,0.09)]">
+        <section className="flex min-w-0 flex-col sticky top-6 gap-3.5 rounded-[18px] bg-white p-6 shadow-[0_12px_30px_rgba(20,40,80,0.09)]">
           {terpilih ? (
             <>
               <div className="flex items-center justify-between gap-3">
